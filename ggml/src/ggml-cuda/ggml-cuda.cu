@@ -3669,6 +3669,9 @@ static bool ggml_backend_cuda_device_supports_op(ggml_backend_dev_t dev, const g
                     }
                 }
 #endif // GGML_USE_MUSA
+                if (a->type == GGML_TYPE_TQ1_0) {
+                    return op->op == GGML_OP_MUL_MAT;
+                }
                 switch (a->type) {
                     case GGML_TYPE_F32:
                     case GGML_TYPE_F16:
